@@ -59,9 +59,11 @@ const auto& name_filed = "Test.dll:Player:name"_field;
 
 - 其中 `UTYPE()` 用于指定获取的对象类型，支持以下类型：UnityMethod、 UnityField。
 - C# 属性编译后会生成 `get_xxx` 和 `set_xxx` 方法，分别用于获取和设置属性值。
+- 支持函数重载
 
 ``` c++
 const auto& hp_set_field = class_[UTYPE(unity::UnityMethod), "set_hp"];
+const auto& hp_set_field = class_[UTYPE(unity::UnityMethod), "hit_player", {"System.String", "System.Single"}];
 ```
 
 ---
